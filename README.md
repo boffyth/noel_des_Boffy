@@ -1,1 +1,1 @@
-Version V3 avec participants.json et liens individuels.
+Generez le tirage puis telechargez results.json et remplacez le fichier du depot GitHub Pages.
