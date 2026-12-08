@@ -1,2 +1,1 @@
-# Secret Santa V2
-Publication GitHub Pages.
+Version V3 avec participants.json et liens individuels.
