@@ -1,12 +1,1 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Noël des Boffy V5</title>
-<link rel="stylesheet" href="styles.css"></head><body>
-<div class="hero"><h1>🎄 Noël des Boffy V5 🎅</h1><p>Génération et téléchargement de results.json</p></div>
-<div class="card" id="admin">
-<input id="name" placeholder="Participant"><button onclick="addP()">Ajouter</button>
-<button onclick="drawSanta()">Tirage</button>
-<button onclick="downloadResults()">Télécharger results.json</button>
-<div id="participants"></div><div id="links"></div></div>
-<div id="secret"></div>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Noël des Boffy V6</title><link rel="stylesheet" href="styles.css"></head><body><div class="snow"></div><div class="container"><h1>🎄 Noël des Boffy V6</h1><p>Secret Santa avec génération de results.json</p><div id="admin"><textarea id="participants" placeholder="Un prénom par ligne"></textarea><br><button onclick="generate()">🎁 Générer le tirage</button><button onclick="downloadResults()">📥 Télécharger results.json</button><div id="links"></div></div><div id="secret"></div></div><script src="app.js"></script></body></html>
