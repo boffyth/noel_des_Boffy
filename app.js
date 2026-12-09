@@ -1,46 +1,45 @@
-function melanger(tableau) {
+function melanger(tableau){
 
-    for (let i = tableau.length - 1; i > 0; i--) {
+    for(let i=tableau.length-1;i>0;i--){
 
-        const j = Math.floor(
-            Math.random() * (i + 1)
+        const j=Math.floor(
+            Math.random()*(i+1)
         );
 
-        [tableau[i], tableau[j]] =
-        [tableau[j], tableau[i]];
+        [tableau[i],tableau[j]]=
+        [tableau[j],tableau[i]];
     }
 
     return tableau;
 }
 
-function encoder(objet) {
+function encoder(objet){
 
     return btoa(
         JSON.stringify(objet)
     );
 }
 
-function decoder(texte) {
+function decoder(texte){
 
     return JSON.parse(
         atob(texte)
     );
 }
 
-function genererTirage() {
+function genererTirage(){
 
-    const texte =
+    const participants=
         document
-            .getElementById("participants")
-            .value;
-
-    const participants =
-        texte
+            .getElementById(
+                "participants"
+            )
+            .value
             .split("\n")
-            .map(x => x.trim())
-            .filter(x => x.length > 0);
+            .map(x=>x.trim())
+            .filter(Boolean);
 
-    if (participants.length < 2) {
+    if(participants.length<2){
 
         alert(
             "Il faut au moins 2 participants."
@@ -49,182 +48,177 @@ function genererTirage() {
         return;
     }
 
-    let destinataires = [];
-    let valide = false;
+    let destinataires=[];
+    let valide=false;
 
-    for (
-        let tentative = 0;
-        tentative < 1000;
-        tentative++
-    ) {
+    for(let n=0;n<1000;n++){
 
-        destinataires =
+        destinataires=
             melanger(
                 [...participants]
             );
 
-        valide = true;
+        valide=true;
 
-        for (
-            let i = 0;
-            i < participants.length;
+        for(
+            let i=0;
+            i<participants.length;
             i++
-        ) {
+        ){
 
-            if (
-                participants[i] ===
+            if(
+                participants[i]
+                ===
                 destinataires[i]
-            ) {
+            ){
 
-                valide = false;
+                valide=false;
                 break;
             }
         }
 
-        if (valide) {
+        if(valide){
             break;
         }
     }
 
-    let html =
-        "<h2>🎁 QR Codes et liens personnels</h2>";
+    let html=
+    "<h2>🎁 QR Codes et liens personnels</h2>";
 
-    for (
-        let i = 0;
-        i < participants.length;
-        i++
-    ) {
+    for(let i=0;i<participants.length;i++){
 
-        const donnees = {
-            giver: participants[i],
-            receiver: destinataires[i]
-        };
+        const url=
+            location.origin+
+            location.pathname+
+            "?data="+
+            encodeURIComponent(
+                encoder({
+                    giver:
+                        participants[i],
+                    receiver:
+                        destinataires[i]
+                })
+            );
 
-        const token =
-            encoder(donnees);
+        html+=`
+        <div class="link-box">
 
-        const url =
-            location.origin +
-            location.pathname +
-            "?data=" +
-            encodeURIComponent(token);
+            <h3>
+                ${participants[i]}
+            </h3>
 
-        const qrUrl =
-            "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
-            encodeURIComponent(url);
+            <img
+                class="qr-image"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}">
 
-        html += `
-            <div class="link-box">
+            <p>
+                <a
+                    target="_blank"
+                    href="${url}">
+                    🎁 Ouvrir le lien
+                </a>
+            </p>
 
-                <h3>${participants[i]}</h3>
+            <details>
 
-                <img
-                    class="qr-image"
-                    src="${qrUrl}"
-                    alt="QR Code">
+                <summary>
+                    Afficher le lien
+                </summary>
 
-                <p>
-                    <a
-                        href="${url}"
-                        target="_blank">
-                        🎁 Ouvrir le lien
-                    </a>
-                </p>
+                <small>
+                    ${url}
+                </small>
 
-                <details>
-                    <summary>
-                        Afficher le lien
-                    </summary>
+            </details>
 
-                    <small>
-                        ${url}
-                    </small>
-                </details>
-
-            </div>
-        `;
+        </div>`;
     }
 
     document
         .getElementById("links")
-        .innerHTML = html;
+        .innerHTML=
+        html;
 }
 
 document
-    .getElementById("btnGenerate")
+    .getElementById(
+        "btnGenerate"
+    )
     .addEventListener(
         "click",
         genererTirage
     );
 
-(function () {
+(function(){
 
-    const params =
+    const data=
         new URLSearchParams(
-            window.location.search
-        );
+            location.search
+        )
+        .get("data");
 
-    const data =
-        params.get("data");
-
-    if (!data) {
+    if(!data){
         return;
     }
 
-    try {
+    const resultat=
+        decoder(data);
 
-        const resultat =
-            decoder(data);
+    document
+        .getElementById(
+            "generator"
+        )
+        .style.display=
+        "none";
 
+    const secret=
         document
-            .getElementById("generator")
-            .style.display = "none";
-
-        const secret =
-            document.getElementById(
-                "secret"
-            );
-
-        secret.classList.remove(
-            "hidden"
+        .getElementById(
+            "secret"
         );
 
-        secret.innerHTML = `
+    secret.classList.remove(
+        "hidden"
+    );
 
-            <div class="envelope-container">
+    secret.innerHTML=`
+
+        <div class="envelope-container">
+
+            <div
+                class="envelope"
+                id="envelope">
 
                 <div
-                    class="envelope"
-                    id="envelope">
+                    class="envelope-flap">
+                </div>
 
-                    <div
-                        class="envelope-flap">
-                    </div>
+                <div
+                    class="letter">
 
-                    <div
-                        class="letter">
+                    <h2>
+                        🎁 Bonjour ${resultat.giver}
+                    </h2>
 
-                        <h2>
-                            🎁 Bonjour ${resultat.giver}
-                        </h2>
+                    <p>
+                        Tu dois offrir un cadeau à :
+                    </p>
 
-                        <p>
-                            Tu dois offrir un cadeau à :
-                        </p>
-
-                        <h1 class="receiver-name">
-                            ${resultat.receiver}
-                        </h1>
-
-                    </div>
+                    <h1
+                        class="receiver-name">
+                        ${resultat.receiver}
+                    </h1>
 
                 </div>
 
             </div>
 
-        `;
+        </div>
 
-        setTimeout(function () {
+    `;
+
+    setTimeout(
+        function(){
 
             document
                 .getElementById(
@@ -234,16 +228,8 @@ document
                     "opened"
                 );
 
-        }, 1000);
-
-    }
-    catch (e) {
-
-        console.error(
-            "Erreur décodage :",
-            e
-        );
-
-    }
+        },
+        1000
+    );
 
 })();
