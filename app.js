@@ -1,235 +1,72 @@
-function melanger(tableau){
+<!DOCTYPE html>
+<html lang="fr">
 
-    for(let i=tableau.length-1;i>0;i--){
+<head>
 
-        const j=Math.floor(
-            Math.random()*(i+1)
-        );
+<meta charset="UTF-8">
 
-        [tableau[i],tableau[j]]=
-        [tableau[j],tableau[i]];
-    }
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
 
-    return tableau;
-}
+<title>
+Le Grand Secret Santa des Boffy
+</title>
 
-function encoder(objet){
+<link rel="stylesheet" href="styles.css">
 
-    return btoa(
-        JSON.stringify(objet)
-    );
-}
+</head>
 
-function decoder(texte){
+<body>
 
-    return JSON.parse(
-        atob(texte)
-    );
-}
+<div class="container">
 
-function genererTirage(){
+<header>
 
-    const participants=
-        document
-            .getElementById(
-                "participants"
-            )
-            .value
-            .split("\n")
-            .map(x=>x.trim())
-            .filter(Boolean);
+<div class="workshop-header">
+🎅 Atelier du Père Boffy 🎅
+</div>
 
-    if(participants.length<2){
+<h1>
+🎄 Le Grand Secret Santa des Boffy 🎄
+</h1>
 
-        alert(
-            "Il faut au moins 2 participants."
-        );
+<p class="description">
+L'échange des cadeaux se fera pour Noël le 25 décembre.
+</p>
 
-        return;
-    }
+</header>
 
-    let destinataires=[];
-    let valide=false;
+<div
+    id="generator"
+    class="card">
 
-    for(let n=0;n<1000;n++){
+<h2>
+Participants
+</h2>
 
-        destinataires=
-            melanger(
-                [...participants]
-            );
+<textarea id="participants">Thomas
+Emma
+Pierre
+Julie</textarea>
 
-        valide=true;
+<button id="btnGenerate">
+🎁 Générer le tirage
+</button>
 
-        for(
-            let i=0;
-            i<participants.length;
-            i++
-        ){
+<div id="links"></div>
 
-            if(
-                participants[i]
-                ===
-                destinataires[i]
-            ){
+</div>
 
-                valide=false;
-                break;
-            }
-        }
+<div
+    id="secret"
+    class="card hidden">
+</div>
 
-        if(valide){
-            break;
-        }
-    }
+</div>
 
-    let html=
-    "<h2>🎁 QR Codes et liens personnels</h2>";
+<script src="app.js"></script>
 
-    for(let i=0;i<participants.length;i++){
+</body>
 
-        const url=
-            location.origin+
-            location.pathname+
-            "?data="+
-            encodeURIComponent(
-                encoder({
-                    giver:
-                        participants[i],
-                    receiver:
-                        destinataires[i]
-                })
-            );
-
-        html+=`
-        <div class="link-box">
-
-            <h3>
-                ${participants[i]}
-            </h3>
-
-            <img
-                class="qr-image"
-                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(url)}">
-
-            <p>
-                <a
-                    target="_blank"
-                    href="${url}">
-                    🎁 Ouvrir le lien
-                </a>
-            </p>
-
-            <details>
-
-                <summary>
-                    Afficher le lien
-                </summary>
-
-                <small>
-                    ${url}
-                </small>
-
-            </details>
-
-        </div>`;
-    }
-
-    document
-        .getElementById("links")
-        .innerHTML=
-        html;
-}
-
-document
-    .getElementById(
-        "btnGenerate"
-    )
-    .addEventListener(
-        "click",
-        genererTirage
-    );
-
-(function(){
-
-    const data=
-        new URLSearchParams(
-            location.search
-        )
-        .get("data");
-
-    if(!data){
-        return;
-    }
-
-    const resultat=
-        decoder(data);
-
-    document
-        .getElementById(
-            "generator"
-        )
-        .style.display=
-        "none";
-
-    const secret=
-        document
-        .getElementById(
-            "secret"
-        );
-
-    secret.classList.remove(
-        "hidden"
-    );
-
-    secret.innerHTML=`
-
-        <div class="envelope-container">
-
-            <div
-                class="envelope"
-                id="envelope">
-
-                <div
-                    class="envelope-flap">
-                </div>
-
-                <div
-                    class="letter">
-
-                    <h2>
-                        🎁 Bonjour ${resultat.giver}
-                    </h2>
-
-                    <p>
-                        Tu dois offrir un cadeau à :
-                    </p>
-
-                    <h1
-                        class="receiver-name">
-                        ${resultat.receiver}
-                    </h1>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    `;
-
-    setTimeout(
-        function(){
-
-            document
-                .getElementById(
-                    "envelope"
-                )
-                .classList.add(
-                    "opened"
-                );
-
-        },
-        1000
-    );
-
-})();
+</html>
