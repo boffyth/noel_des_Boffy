@@ -194,15 +194,15 @@ function genererTirage() {
         i++
     ) {
 
-        const payload = {
-            giver:
-                participants[i],
-            receiver:
-                destinataires[i]
-            instructions:
-                document.getElementById("instructions").value
-
-        };
+       const payload = {
+    giver: participants[i],
+    receiver: destinataires[i],
+    instructions:
+        document.getElementById(
+            "instructions"
+        ).value
+};
+``
 
         const token =
             encoder(payload);
