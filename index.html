@@ -6,19 +6,37 @@
   <body><div class="container"><header><div class="workshop-header">🎅 Atelier du Père Boffy 🎅</div>
     <h1>🎄 Le Grand Secret Santa des Boffy 🎄</h1>
     <p class="description">L'échange des cadeaux ( 15€ ) se fera pour Noël le 25 décembre. Le cadeau devra correspondre au thème "Gourmandises" </p>
-  </header><div id="generator" class="card"><h2>Participants</h2><textarea id="participants">Thomas
+  </header>
+    <div id="generator" class="card">
+      <h2>Participants</h2>
+      
+      <textarea id="participants">Thomas
 Armelle
 Roxane
 Délilah
-Julien B
+Julien-B
 Pauline
 Mathile
 Noah
 Didier
 Florence
 Loiz
-Julien T
+Julien-T
   </textarea>
+      
+<h2>Familles / Groupes interdits</h2>
+<p>
+Une ligne par famille.<br>
+Les personnes d'une même ligne ne peuvent pas se tirer entre elles.
+</p>
+      
+<textarea id="families">
+Thomas,Armelle,Roxane,Délilah
+Julien-B,Pauline,Mathilde,Noah
+Florence,Didier
+Loiz,Julie-T
+</textarea>
+      
     <button id="btnGenerate">🎁 Générer le tirage</button>
     <div id="links"></div></div><div id="secret" class="card hidden"></div>
   </div><script src="app.js"></script></body></html>
