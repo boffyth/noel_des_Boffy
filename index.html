@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Grand Secret Santa des Cabi Deloge</title>
+  <link rel="stylesheet" href="styles.css"></head>
+  
+  <body><div class="container"><header><div class="workshop-header">🎅 Atelier du Père Boffy 🎅</div>
+    <h1>🎄 Le Grand Secret Santa des Cabi Deloge 🎄</h1>
+    <p class="description">L'échange des cadeaux se fera pour Noël le 24 décembre. Le cadeau devra correspondre au thème "Fait-maison" </p>
+  </header>
+    <div id="generator" class="card">
+      <h2>Participants</h2>
+    
+    <textarea id="participants">Martine
+Marie-Christine
+Eric
+Damien
+Armelle
+Thomas
+Roxane
+Délilah
+Isaline
+Marceau
+Timothé
+Mathis
+Jodie
+Noélie
+Anaelle
+Yaelle</textarea>
+           
+<h2>Familles / Groupes interdits</h2>
+<p>
+Une ligne par famille.<br>
+Les personnes d'une même ligne ne peuvent pas se tirer entre elles.
+</p>
+      
+<textarea id="families">
+Thomas,Armelle,Roxane,Délilah
+Marie-Christine,Eric
+Isaline,Marceau
+Timothé,Mathis,Martine,Damien,Anaelle,Noélie,Yaelle
+</textarea>
+      
+    <button id="btnGenerate">🎁 Générer le tirage</button>
+    <div id="links"></div></div><div id="secret" class="card hidden"></div>
+  </div><script src="app.js"></script></body></html>
