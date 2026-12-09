@@ -1,1 +1,0 @@
-Version corrigée avec boutons fonctionnels et liens autonomes.
