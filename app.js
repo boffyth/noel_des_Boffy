@@ -1,3 +1,47 @@
+function createConfetti() {
+    const container =
+        document.querySelector(
+            ".confetti-container"
+        );
+
+    const colors = [
+        "#FFD700",
+        "#FF4D4D",
+        "#FFFFFF",
+        "#FF69B4"
+    ];
+
+    for (let i = 0; i < 50; i++) {
+        const c =
+            document.createElement("div");
+
+        c.className = "confetti";
+
+        c.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+        c.style.left =
+            (180 + Math.random() * 60) + "px";
+
+        c.style.top = "120px";
+
+        c.style.setProperty(
+            "--x",
+            (Math.random() * 500 - 250) + "px"
+        );
+
+        c.style.animationDelay =
+            (Math.random() * 0.6) + "s";
+
+        container.appendChild(c);
+    }
+}
+
 function melanger(tableau) {
     for (let i = tableau.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
