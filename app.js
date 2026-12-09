@@ -68,8 +68,12 @@ function melanger(tableau) {
     return tableau;
 }
 
-function encoder(objet) {
-    return btoa(JSON.stringify(objet));
+//function encoder(objet) {
+//    return btoa(JSON.stringify(objet));
+//}
+
+function encoder(str) {
+    return btoa(unescape(encodeURIComponent(str)));
 }
 
 function decoder(texte) {
