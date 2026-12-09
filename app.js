@@ -116,9 +116,7 @@ function genererTirage() {
         html += `
             <div class="link-box">
 
-                <h3>
-                    ${participants[i]}
-                </h3>
+                <h3>${participants[i]}</h3>
 
                 <img
                     class="qr-image"
@@ -134,7 +132,6 @@ function genererTirage() {
                 </p>
 
                 <details>
-
                     <summary>
                         Afficher le lien
                     </summary>
@@ -142,7 +139,6 @@ function genererTirage() {
                     <small>
                         ${url}
                     </small>
-
                 </details>
 
             </div>
@@ -155,9 +151,7 @@ function genererTirage() {
 }
 
 document
-    .getElementById(
-        "btnGenerate"
-    )
+    .getElementById("btnGenerate")
     .addEventListener(
         "click",
         genererTirage
@@ -183,16 +177,13 @@ document
             decoder(data);
 
         document
-            .getElementById(
-                "generator"
-            )
+            .getElementById("generator")
             .style.display = "none";
 
         const secret =
-            document
-                .getElementById(
-                    "secret"
-                );
+            document.getElementById(
+                "secret"
+            );
 
         secret.classList.remove(
             "hidden"
@@ -214,17 +205,14 @@ document
                         class="letter">
 
                         <h2>
-                            🎁 Bonjour
-                            ${resultat.giver}
+                            🎁 Bonjour ${resultat.giver}
                         </h2>
 
                         <p>
-                            Tu dois offrir
-                            un cadeau à :
+                            Tu dois offrir un cadeau à :
                         </p>
 
-                        <h1
-                            class="receiver-name">
+                        <h1 class="receiver-name">
                             ${resultat.receiver}
                         </h1>
 
@@ -232,37 +220,21 @@ document
 
                 </div>
 
-                <button
-                    id="openEnvelopeBtn">
-
-                    ✨ Ouvrir l'enveloppe
-
-                </button>
-
             </div>
 
         `;
 
-        document
-            .getElementById(
-                "openEnvelopeBtn"
-            )
-            .addEventListener(
-                "click",
-                function () {
+        setTimeout(function () {
 
-                    document
-                        .getElementById(
-                            "envelope"
-                        )
-                        .classList.add(
-                            "opened"
-                        );
+            document
+                .getElementById(
+                    "envelope"
+                )
+                .classList.add(
+                    "opened"
+                );
 
-                    this.style.display =
-                        "none";
-                }
-            );
+        }, 1000);
 
     }
     catch (e) {
