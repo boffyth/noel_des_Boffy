@@ -258,6 +258,6 @@ document
                 "opened"
             );
         createConfetti();
-    }, 7000);
+    }, 1000);
 
 })();
