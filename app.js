@@ -237,7 +237,7 @@ document
             .classList.add(
                 "opened"
             );
-
+        createConfetti();
     }, 1000);
 
 })();
