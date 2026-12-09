@@ -1,1 +1,1 @@
-V7 autonome. Aucun results.json. Les informations sont encodées directement dans chaque lien. Compatible GitHub Pages.
+Version corrigée avec boutons fonctionnels et liens autonomes.
