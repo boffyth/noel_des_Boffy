@@ -83,10 +83,10 @@ button {
 .envelope-container {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    min-height: 420px;
-    padding-top: 20px;
-    margin-top: -30px;
+    align-items: center;
+    min-height: 550px;
+    padding-top: 60px;
+    padding-bottom: 20px;
 }
 
 .envelope {
@@ -178,7 +178,8 @@ button {
         100% 100%,
         0 100%
     );
-
+    box-shadow:
+        0 -4px 12px rgba(0,0,0,.15);
     z-index: 6;
 }
 
@@ -210,7 +211,7 @@ button {
 
     transition:
         transform 4.5s ease-in-out;
-    box-shadow: 0 8px 15px rgba(0,0,0,.25);
+    box-shadow: 0 8px 15px rgba(0,0,0,.20);
 }
 
 /************************************************/
@@ -220,7 +221,10 @@ button {
 .envelope.opened .envelope-flap {
 
     transform:
-        rotateX(-120deg);
+        rotateX(-105deg)
+        translateY(-8px);
+
+    z-index: 20;
 }
 
 .envelope.opened .letter {
@@ -228,7 +232,7 @@ button {
     /* remonte beaucoup plus haut */
 
     transform:
-        translateY(-20px);
+        translateY(-10px);
 
     box-shadow:
         0 12px 30px rgba(0,0,0,.25);
