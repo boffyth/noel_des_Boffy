@@ -83,29 +83,36 @@ button {
 }
 
 .confetti {
-    position: absolute;
-    width: 10px;
-    height: 14px;
+    position: fixed;
+    z-index: 9999;
     opacity: 0;
+    pointer-events: none;
 }
 
-.envelope.opened .confetti {
-    animation: confettiFall 2s ease-out forwards;
+.envelope.opened .confetti,
+.confetti {
+    animation: confettiBlast 5s ease-out forwards;
 }
 
-@keyframes confettiFall {
+@keyframes confettiBlast {
     0% {
         opacity: 1;
         transform:
             translate(0,0)
             rotate(0deg);
+            scale(1);
+    }
+
+    20% {
+        opacity: 1;
     }
 
     100% {
         opacity: 0;
         transform:
-            translate(var(--x), -220px)
-            rotate(720deg);
+            translate(var(--x), var(--y))
+            rotate(1440deg)
+            scale(.4);
     }
 }
 
