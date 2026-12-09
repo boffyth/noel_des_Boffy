@@ -11,7 +11,7 @@ function createConfetti() {
         "#9370DB"
     ];
 
-    for (let i = 0; i < 400; i++) {
+    for (let i = 0; i < 6000; i++) {
 
         const confetti =
             document.createElement("div");
@@ -258,6 +258,6 @@ document
                 "opened"
             );
         createConfetti();
-    }, 1000);
+    }, 7000);
 
 })();
