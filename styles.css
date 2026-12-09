@@ -43,6 +43,12 @@ textarea {
     box-sizing: border-box;
 }
 
+#families {
+height: 120px;
+margin-top: 10px;
+margin-bottom: 20px;
+}
+
 button {
     background: gold;
     border: 0;
