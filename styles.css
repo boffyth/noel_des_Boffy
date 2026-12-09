@@ -158,7 +158,7 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 550px;
+    min-height: 800px; // avant 550px
     padding-top: 60px;
     padding-bottom: 20px;
 }
@@ -166,7 +166,7 @@ button {
 .envelope {
     position: relative;
     width: 420px;
-    height: 280px;
+    height: 400px;// avant 280px
 
     overflow: visible;
 
@@ -199,7 +199,7 @@ button {
 
     top: 60px;
 
-    height: 180px;
+    height: 400px;// avant 180px
 
     background: #fffef8;
 
