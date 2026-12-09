@@ -78,50 +78,134 @@ function decoder(texte) {
 
 function genererTirage() {
 
-    const participants = document
-        .getElementById("participants")
-        .value
-        .split("\n")
-        .map(x => x.trim())
-        .filter(Boolean);
+    const participants =
+        document
+            .getElementById("participants")
+            .value
+            .split("\n")
+            .map(x => x.trim())
+            .filter(Boolean);
+
+    const familyLines =
+        document
+            .getElementById("families")
+            .value
+            .split("\n")
+            .map(x => x.trim())
+            .filter(Boolean);
 
     if (participants.length < 2) {
-        alert("Il faut au moins 2 participants.");
+
+        alert(
+            "Il faut au moins 2 participants."
+        );
+
         return;
+    }
+
+    const groupes = [];
+
+    familyLines.forEach(line => {
+
+        groupes.push(
+
+            line
+                .split(",")
+                .map(x => x.trim())
+                .filter(Boolean)
+
+        );
+
+    });
+
+    function memeFamille(a, b) {
+
+        return groupes.some(groupe =>
+
+            groupe.includes(a) &&
+            groupe.includes(b)
+
+        );
+
     }
 
     let destinataires = [];
     let valide = false;
 
-    for (let essai = 0; essai < 1000; essai++) {
+    for (
+        let essai = 0;
+        essai < 50000;
+        essai++
+    ) {
 
-        destinataires = melanger([...participants]);
+        destinataires =
+            melanger([...participants]);
 
         valide = true;
 
-        for (let i = 0; i < participants.length; i++) {
+        for (
+            let i = 0;
+            i < participants.length;
+            i++
+        ) {
 
-            if (participants[i] === destinataires[i]) {
+            const donneur =
+                participants[i];
+
+            const receveur =
+                destinataires[i];
+
+            if (
+                donneur === receveur ||
+                memeFamille(
+                    donneur,
+                    receveur
+                )
+            ) {
+
                 valide = false;
                 break;
+
             }
+
         }
 
         if (valide) {
             break;
         }
+
     }
 
-    let html = "<h2>🎁 QR Codes et liens personnels</h2>";
+    if (!valide) {
 
-    for (let i = 0; i < participants.length; i++) {
+        alert(
+            "Impossible de trouver un tirage valide avec ces groupes."
+        );
+
+        return;
+    }
+
+    let html =
+        "<h2>🎁 QR Codes et liens personnels</h2>";
+
+    for (
+        let i = 0;
+        i < participants.length;
+        i++
+    ) {
 
         const payload = {
-            giver: participants[i],
-            receiver: destinataires[i]
+
+            giver:
+                participants[i],
+
+            receiver:
+                destinataires[i]
+
         };
 
-        const token = encoder(payload);
+        const token =
+            encoder(payload);
 
         const url =
             location.origin +
@@ -136,7 +220,9 @@ function genererTirage() {
         html += `
             <div class="link-box">
 
-                <h3>${participants[i]}</h3>
+                <h3>
+                    ${participants[i]}
+                </h3>
 
                 <img
                     class="qr-image"
@@ -165,7 +251,10 @@ function genererTirage() {
         `;
     }
 
-    document.getElementById("links").innerHTML = html;
+    document.getElementById(
+        "links"
+    ).innerHTML = html;
+
 }
 
 document
