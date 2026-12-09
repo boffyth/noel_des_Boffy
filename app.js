@@ -319,6 +319,21 @@ document
 
                     </h1>
 
+                    <div class="instructions-box">
+                    
+                        <h3>
+                            📜 Consignes
+                        </h3>
+                    
+                        <p>
+                            ${
+                                resultat.instructions
+                                    .replace(/\n/g,"<br>")
+                            }
+                        </p>
+                    
+                    </div>
+
                 </div>
 
                 <div class="confetti-container"></div>
