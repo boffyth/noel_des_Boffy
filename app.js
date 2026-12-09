@@ -1,44 +1,62 @@
 function createConfetti() {
-    const container =
-        document.querySelector(
-            ".confetti-container"
-        );
 
     const colors = [
         "#FFD700",
         "#FF4D4D",
+        "#FF69B4",
+        "#00CFFF",
+        "#7CFC00",
         "#FFFFFF",
-        "#FF69B4"
+        "#FF8C00",
+        "#9370DB"
     ];
 
-    for (let i = 0; i < 50; i++) {
-        const c =
+    for (let i = 0; i < 400; i++) {
+
+        const confetti =
             document.createElement("div");
 
-        c.className = "confetti";
+        confetti.className = "confetti";
 
-        c.style.background =
+        confetti.style.background =
             colors[
                 Math.floor(
-                    Math.random() *
-                    colors.length
+                    Math.random() * colors.length
                 )
             ];
 
-        c.style.left =
-            (180 + Math.random() * 60) + "px";
+        confetti.style.left =
+            window.innerWidth / 2 + "px";
 
-        c.style.top = "120px";
+        confetti.style.top =
+            window.innerHeight / 2 + "px";
 
-        c.style.setProperty(
+        confetti.style.width =
+            (6 + Math.random() * 10) + "px";
+
+        confetti.style.height =
+            (6 + Math.random() * 16) + "px";
+
+        confetti.style.setProperty(
             "--x",
-            (Math.random() * 500 - 250) + "px"
+            (Math.random() * 2400 - 1200) + "px"
         );
 
-        c.style.animationDelay =
-            (Math.random() * 0.6) + "s";
+        confetti.style.setProperty(
+            "--y",
+            (-Math.random() * 1400) + "px"
+        );
 
-        container.appendChild(c);
+        confetti.style.animationDelay =
+            (Math.random() * 0.3) + "s";
+
+        document.body.appendChild(
+            confetti
+        );
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 6000);
     }
 }
 
