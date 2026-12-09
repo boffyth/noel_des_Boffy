@@ -11,7 +11,7 @@ function createConfetti() {
         "#9370DB"
     ];
 
-    for (let i = 0; i < 500; i++) {
+    for (let i = 0; i < 100; i++) {
 
         const confetti =
             document.createElement("div");
