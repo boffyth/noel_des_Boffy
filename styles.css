@@ -43,6 +43,34 @@ textarea {
     box-sizing: border-box;
 }
 
+#instructions {
+    height: 120px;
+    margin-bottom: 20px;
+}
+
+.instructions-box {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border:
+        1px solid rgba(255,255,255,.2);
+
+    color: white;
+
+    text-align: left;
+}
+
+.instructions-box h3 {
+    margin-top: 0;
+}
+
 #families {
 height: 120px;
 margin-top: 10px;
