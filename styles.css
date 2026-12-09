@@ -2,7 +2,11 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     color: white;
-    background: linear-gradient(135deg,#9b0000,#116530);
+    background: linear-gradient(
+        135deg,
+        #9b0000,
+        #116530
+    );
     min-height: 100vh;
 }
 
@@ -38,8 +42,8 @@ header {
 textarea {
     width: 100%;
     height: 180px;
-    border-radius: 12px;
     padding: 10px;
+    border-radius: 12px;
     box-sizing: border-box;
 }
 
@@ -48,37 +52,51 @@ button {
     border: 0;
     border-radius: 10px;
     padding: 12px 20px;
-    margin-top: 15px;
-    cursor: pointer;
     font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
 }
 
 .link-box {
-    display: inline-block;
-    width: 260px;
-    margin: 10px;
-    padding: 15px;
-    border-radius: 14px;
-    background: rgba(255,255,255,.15);
-    text-align: center;
-    vertical-align: top;
-}
 
-.qr-image {
-    width: 220px;
-    height: 220px;
-    background: white;
-    padding: 8px;
-    border-radius: 12px;
+    display: inline-block;
+
+    width: 260px;
+
+    margin: 10px;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255,255,255,.15);
+
+    text-align: center;
+
+    vertical-align: top;
 }
 
 .link-box a {
     color: white;
 }
 
-/************************************************/
+.qr-image {
+
+    width: 220px;
+
+    height: 220px;
+
+    background: white;
+
+    padding: 8px;
+
+    border-radius: 12px;
+}
+
+/********************************************/
 /* ENVELOPPE */
-/************************************************/
+/********************************************/
 
 .envelope-container {
 
@@ -88,7 +106,9 @@ button {
 
     align-items: center;
 
-    min-height: 520px;
+    min-height: 550px;
+
+    padding: 20px;
 }
 
 .envelope {
@@ -98,12 +118,29 @@ button {
     width: 420px;
     height: 280px;
 
-    margin: auto;
+    overflow: hidden;
 }
 
-/************************************************/
+/********************************************/
+/* DOS */
+/********************************************/
+
+.envelope-back {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: #d2232a;
+
+    border-radius: 12px;
+
+    z-index: 1;
+}
+
+/********************************************/
 /* LETTRE */
-/************************************************/
+/********************************************/
 
 .letter {
 
@@ -112,7 +149,7 @@ button {
     left: 25px;
     right: 25px;
 
-    top: 60px;
+    top: 260px;
 
     height: 180px;
 
@@ -128,33 +165,25 @@ button {
 
     text-align: center;
 
-    z-index: 3;
-
-    transform: translateY(160px);
-
-    transition: transform 2.5s ease;
-}
-
-/************************************************/
-/* DOS */
-/************************************************/
-
-.envelope-back {
-
-    position: absolute;
-
-    inset: 0;
-
-    background: #d2232a;
-
-    border-radius: 12px;
-
     z-index: 2;
+
+    transition:
+        top 2.5s ease;
 }
 
-/************************************************/
+.letter h2 {
+
+    margin-top: 0;
+}
+
+.letter p {
+
+    margin-top: 15px;
+}
+
+/********************************************/
 /* FACE AVANT */
-/************************************************/
+/********************************************/
 
 .envelope-front {
 
@@ -164,18 +193,19 @@ button {
     right: 0;
     bottom: 0;
 
-    height: 190px;
+    height: 200px;
 
     background: #d2232a;
 
-    border-radius: 0 0 12px 12px;
-
     z-index: 5;
+
+    border-radius:
+        0 0 12px 12px;
 }
 
-/************************************************/
+/********************************************/
 /* RABAT */
-/************************************************/
+/********************************************/
 
 .envelope-flap {
 
@@ -185,65 +215,65 @@ button {
     left: 0;
 
     width: 100%;
-    height: 160px;
+    height: 170px;
 
     background: #b50f15;
 
-    clip-path: polygon(
-        0 0,
-        100% 0,
-        50% 100%
-    );
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
 
-    transform-origin: top center;
+    transform-origin:
+        top center;
+
+    transition:
+        transform 2.5s ease;
 
     z-index: 10;
-
-    transition: transform 2.5s ease;
 }
 
-/************************************************/
-/* OUVERTURE */
-/************************************************/
+/********************************************/
+/* ANIMATION */
+/********************************************/
 
 .envelope.opened .envelope-flap {
 
-    transform: rotateX(-180deg);
+    transform:
+        rotateX(-180deg);
 }
 
 .envelope.opened .letter {
 
-    transform: translateY(0);
+    top: 80px;
 }
 
-/************************************************/
+/********************************************/
 /* TEXTE */
-/************************************************/
-
-.letter h2 {
-
-    margin-top: 0;
-}
+/********************************************/
 
 .receiver-name {
 
     color: #b30000;
 
-    font-size: 2.4rem;
+    font-size: 2.2rem;
 
     margin-top: 15px;
 }
 
-/************************************************/
+/********************************************/
 /* MOBILE */
-/************************************************/
+/********************************************/
 
-@media (max-width:768px) {
+@media (max-width: 768px) {
 
     .link-box {
 
-        width: auto;
         display: block;
+
+        width: auto;
     }
 
     .qr-image {
@@ -254,12 +284,27 @@ button {
 
     .envelope {
 
-        width: 95%;
-        max-width: 400px;
+        width: 100%;
+        max-width: 360px;
+
+        height: 260px;
+    }
+
+    .letter {
+
+        left: 15px;
+        right: 15px;
+
+        height: 170px;
     }
 
     .receiver-name {
 
-        font-size: 2rem;
+        font-size: 1.9rem;
+    }
+
+    .envelope.opened .letter {
+
+        top: 70px;
     }
 }
