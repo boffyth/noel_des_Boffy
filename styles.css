@@ -1,1 +1,128 @@
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#9b0000,#116530);color:#fff}.container{max-width:1100px;margin:auto;padding:30px}header{text-align:center}.card{background:rgba(255,255,255,.12);padding:20px;border-radius:16px;margin-top:20px}textarea{width:100%;height:180px}button{padding:12px 18px;border:0;border-radius:8px;background:gold;font-weight:bold;cursor:pointer}.hidden{display:none}.link-box{display:inline-block;width:260px;margin:10px;padding:15px;background:rgba(255,255,255,.15);border-radius:12px;text-align:center;vertical-align:top}.link-box canvas{background:white;padding:8px;border-radius:8px}.link-box a{color:#fff;word-break:break-all}.envelope{position:relative;width:380px;height:250px;margin:40px auto;background:#c62828;border-radius:12px;overflow:visible;perspective:1200px}.envelope-flap{position:absolute;inset:0;background:#9d1414;clip-path:polygon(0 0,100% 0,50% 65%);transform-origin:top center;transition:transform 2.5s ease-in-out;z-index:5}.letter{position:absolute;left:15px;right:15px;bottom:10px;height:190px;background:#fffef8;color:#222;border-radius:12px;padding:25px;box-sizing:border-box;transform:translateY(140px);transition:transform 2.5s ease-in-out;z-index:3}.envelope.opened .envelope-flap{transform:rotateX(-175deg)}.envelope.opened .letter{transform:translateY(-90px)}.receiver-name{color:#b30000}
+.qr-image {
+
+    width: 220px;
+    height: 220px;
+
+    display: block;
+
+    margin: 15px auto;
+
+    background: white;
+
+    padding: 8px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 15px rgba(0,0,0,.25);
+}
+
+.envelope-container {
+
+    margin-top: 40px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    min-height: 380px;
+}
+
+.envelope {
+
+    position: relative;
+
+    width: 380px;
+    height: 260px;
+
+    margin: 20px auto;
+
+    background: #d2232a;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    perspective: 1500px;
+}
+
+.envelope-flap {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 140px;
+
+    background: #b50f15;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+
+    transition:
+        transform 2.8s ease-in-out;
+
+    z-index: 10;
+}
+
+.letter {
+
+    position: absolute;
+
+    left: 15px;
+    right: 15px;
+
+    bottom: -175px;
+
+    height: 180px;
+
+    background: #fffef8;
+
+    color: #222;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    transition:
+        bottom 2.8s ease-in-out;
+
+    z-index: 4;
+}
+
+.envelope.opened .envelope-flap {
+
+    transform:
+        rotateX(-180deg);
+
+}
+
+.envelope.opened .letter {
+
+    bottom: 40px;
+
+}
+
+.receiver-name {
+
+    color: #b30000;
+
+    font-size: 3rem;
+
+    font-weight: bold;
+
+    margin-top: 25px;
+}
