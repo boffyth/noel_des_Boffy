@@ -30,9 +30,7 @@ function decoder(texte) {
 function genererTirage() {
 
     const texte =
-        document
-            .getElementById("participants")
-            .value;
+        document.getElementById("participants").value;
 
     const participants =
         texte
@@ -42,34 +40,21 @@ function genererTirage() {
 
     if (participants.length < 2) {
 
-        alert(
-            "Il faut au moins 2 participants."
-        );
-
+        alert("Il faut au moins 2 participants.");
         return;
     }
 
     let destinataires = [];
     let valide = false;
 
-    for (
-        let tentative = 0;
-        tentative < 1000;
-        tentative++
-    ) {
+    for (let tentative = 0; tentative < 1000; tentative++) {
 
         destinataires =
-            melanger(
-                [...participants]
-            );
+            melanger([...participants]);
 
         valide = true;
 
-        for (
-            let i = 0;
-            i < participants.length;
-            i++
-        ) {
+        for (let i = 0; i < participants.length; i++) {
 
             if (
                 participants[i] ===
@@ -86,22 +71,16 @@ function genererTirage() {
         }
     }
 
-    let html =
-        "<h2>Liens personnels</h2>";
+    let html = "<h2>Liens personnels</h2>";
 
-    for (
-        let i = 0;
-        i < participants.length;
-        i++
-    ) {
+    for (let i = 0; i < participants.length; i++) {
 
         const donnees = {
             giver: participants[i],
             receiver: destinataires[i]
         };
 
-        const token =
-            encoder(donnees);
+        const token = encoder(donnees);
 
         const url =
             location.origin +
@@ -119,9 +98,7 @@ function genererTirage() {
         `;
     }
 
-    document
-        .getElementById("links")
-        .innerHTML = html;
+    document.getElementById("links").innerHTML = html;
 }
 
 document
@@ -163,7 +140,6 @@ document
         );
 
         secret.innerHTML = `
-
             <div class="envelope-container">
 
                 <div
@@ -178,17 +154,14 @@ document
                         class="letter">
 
                         <h2>
-                            🎁 Bonjour
-                            ${resultat.giver}
+                            🎁 Bonjour ${resultat.giver}
                         </h2>
 
                         <p>
-                            Tu dois offrir
-                            un cadeau à :
+                            Tu dois offrir un cadeau à :
                         </p>
 
-                        <h1
-                            class="receiver-name">
+                        <h1 class="receiver-name">
                             ${resultat.receiver}
                         </h1>
 
@@ -196,15 +169,11 @@ document
 
                 </div>
 
-                <button
-                    id="openEnvelopeBtn">
-
+                <button id="openEnvelopeBtn">
                     ✨ Ouvrir l'enveloppe
-
                 </button>
 
             </div>
-
         `;
 
         document
