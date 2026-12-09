@@ -215,6 +215,8 @@ document
 
                 </div>
 
+                <div class="confetti-container"></div>
+                
                 <div
                     class="envelope-front">
                 </div>
